@@ -31,6 +31,7 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p android/app
             echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
             echo "KEYSTORE_PATH=upload-keystore.jks" >> $GITHUB_ENV
           fi
@@ -39,11 +40,11 @@ jobs:
         run: flutter pub get
 
       - name: Build Android App Bundle (AAB)
-     env:
-       KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-       KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-       KEY_KEY_PASSWORD: ${{ secrets.KEY_KEY_PASSWORD }}
-     run: flutter build appbundle --release
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_KEY_PASSWORD: ${{ secrets.KEY_KEY_PASSWORD }}
+        run: flutter build appbundle --release
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
