@@ -39,11 +39,11 @@ jobs:
         run: flutter pub get
 
       - name: Build Android App Bundle (AAB)
-        env:
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: flutter build appbundle --release
+     env:
+       KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+       KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+       KEY_KEY_PASSWORD: ${{ secrets.KEY_KEY_PASSWORD }}
+     run: flutter build appbundle --release
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
