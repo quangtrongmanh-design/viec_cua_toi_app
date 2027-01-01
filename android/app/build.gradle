@@ -35,9 +35,9 @@ android {
     signingConfigs {
         release {
             def storeFileEnv = System.getenv("KEYSTORE_PATH") ?: keystoreProperties["storeFile"] ?: "upload-keystore.jks"
-            def storePasswordEnv = System.getenv("STORE_PASSWORD") ?: keystoreProperties["storePassword"]
+            def storePasswordEnv = System.getenv("KEY_STORE_PASSWORD") ?: keystoreProperties["storePassword"]
             def keyAliasEnv = System.getenv("KEY_ALIAS") ?: keystoreProperties["keyAlias"]
-            def keyPasswordEnv = System.getenv("KEY_PASSWORD") ?: keystoreProperties["keyPassword"]
+            def keyPasswordEnv = System.getenv("KEY_KEY_PASSWORD") ?: keystoreProperties["keyPassword"]
 
             if (storePasswordEnv && keyAliasEnv && keyPasswordEnv) {
                 storeFile = file(storeFileEnv)
