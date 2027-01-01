@@ -1,4 +1,4 @@
-name: Build Flutter AAB
+name: Build Flutter AAB & APK
 
 on:
   push:
@@ -46,8 +46,21 @@ jobs:
           KEY_KEY_PASSWORD: ${{ secrets.KEY_KEY_PASSWORD }}
         run: flutter build appbundle --release
 
+      - name: Build Release APK
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_KEY_PASSWORD: ${{ secrets.KEY_KEY_PASSWORD }}
+        run: flutter build apk --release
+
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: viec-cua-toi-release-aab
           path: build/app/outputs/bundle/release/app-release.aab
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: viec-cua-toi-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
